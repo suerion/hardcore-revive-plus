@@ -2,14 +2,6 @@ name: Manual Release HCR+
 
 on:
   workflow_dispatch:
-    inputs:
-      branch:
-        description: "Branch to release"
-        required: true
-        type: choice
-        options:
-          - 26.2
-          - 26.1.2
 
 permissions:
   contents: write
@@ -23,7 +15,6 @@ jobs:
       - name: Checkout selected branch
         uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.branch }}
           fetch-depth: 0
           fetch-tags: true
 
@@ -66,12 +57,12 @@ jobs:
           echo "full_version=$FULL_VERSION" >> "$GITHUB_OUTPUT"
 
           echo "Release version: $FULL_VERSION"
-          echo "Selected branch: ${{ inputs.branch }}"
+          echo "Selected branch: ${GITHUB_REF_NAME}"
 
       - name: Validate selected branch
         shell: bash
         env:
-          SELECTED_BRANCH: ${{ inputs.branch }}
+          SELECTED_BRANCH: ${{ github.ref_name }}
           MINECRAFT_VERSION: ${{ steps.version.outputs.minecraft_version }}
         run: |
           set -euo pipefail
