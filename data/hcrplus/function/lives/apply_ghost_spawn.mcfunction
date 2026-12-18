@@ -25,13 +25,24 @@ execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 as @e[type=
 execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 run scoreboard players set @s hcrplus_spawn_success 0
 execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 at @e[type=minecraft:marker,tag=hcrplus_death_location_match,limit=1] store success score @s hcrplus_spawn_success run tp @s ~ ~ ~
 
+# Count failed death location teleport attempts
+execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 unless score @s hcrplus_spawn_success matches 1 run scoreboard players add @s hcrplus_spawn_attempts 1
+
+# Mark successful or timed-out ghost spawns for cleanup
+execute if score @s hcrplus_spawn_success matches 1 run tag @s add hcrplus_spawn_finished
+execute if score @s hcrplus_spawn_attempts matches 100.. run tag @s add hcrplus_spawn_finished
+
+# Release the death chunk unless Auto Revive requires it
+execute if entity @s[tag=hcrplus_spawn_finished] unless score mnc_settings mnc_autoRevive matches 1 as @e[type=minecraft:marker,tag=hcrplus_death_location_match] at @s run function hcrplus:util/release_death_chunk
+execute if entity @s[tag=hcrplus_spawn_finished] if score mnc_settings mnc_autoRevive matches 1 unless score hcrplus_settings hcrplus_revive_spawn_mode matches 2 as @e[type=minecraft:marker,tag=hcrplus_death_location_match] at @s run function hcrplus:util/release_death_chunk
+
 # Cleanup temporary tags
 tag @e[type=minecraft:marker,tag=hcrplus_death_location_match] remove hcrplus_death_location_match
 tag @s remove hcrplus_ghost_spawn_player
 
-# Retry failed death location teleports for up to 100 ticks
-execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 unless score @s hcrplus_spawn_success matches 1 run scoreboard players add @s hcrplus_spawn_attempts 1
-execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 unless score @s hcrplus_spawn_success matches 1 if score @s hcrplus_spawn_attempts matches ..99 run return 0
+# Retry incomplete death location teleports
+execute if score hcrplus_settings hcrplus_ghost_spawn_mode matches 3 unless entity @s[tag=hcrplus_spawn_finished] run return 0
+tag @s remove hcrplus_spawn_finished
 
 # Finish ghost spawn
 tag @s add hcrplus_ghost

@@ -5,10 +5,8 @@ scoreboard players remove @s Lives 1
 # Store death location from last alive position
 tag @s add hcrplus_dying_player
 
-# Remove previous death marker for this player
-tag @e[type=minecraft:marker,tag=hcrplus_death_location] remove hcrplus_death_location_match
-execute if score @s Lives matches 0 as @e[type=minecraft:marker,tag=hcrplus_death_location] if score @s hcrplus_player_id = @a[tag=hcrplus_dying_player,limit=1] hcrplus_player_id run tag @s add hcrplus_death_location_match
-execute if score @s Lives matches 0 run kill @e[type=minecraft:marker,tag=hcrplus_death_location_match]
+# Remove the previous death marker and release its forced chunk
+execute if score @s Lives matches 0 run function hcrplus:util/remove_death_marker
 
 # Find last alive marker for this player
 tag @e[type=minecraft:marker,tag=hcrplus_last_alive_location] remove hcrplus_last_alive_location_match

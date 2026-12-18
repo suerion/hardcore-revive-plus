@@ -15,6 +15,9 @@ tag @e[type=minecraft:marker,tag=hcrplus_death_location,tag=hcrplus_requires_for
 # Include the configured HCR+ server spawn
 tag @e[type=minecraft:marker,tag=hcrplus_server_spawn,distance=0..] add hcrplus_chunk_candidate
 
+# Exclude the marker currently releasing its chunk
+tag @s remove hcrplus_chunk_candidate
+
 # Compare chunk X coordinates
 execute as @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] store result score @s hcrplus_chunk_coord run data get entity @s Pos[0] 0.0625
 execute as @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] unless score @s hcrplus_chunk_coord = #death_x hcrplus_chunk_coord run tag @s remove hcrplus_chunk_candidate
@@ -23,8 +26,8 @@ execute as @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] unless score @s
 execute as @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] store result score @s hcrplus_chunk_coord run data get entity @s Pos[2] 0.0625
 execute as @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] unless score @s hcrplus_chunk_coord = #death_z hcrplus_chunk_coord run tag @s remove hcrplus_chunk_candidate
 
-# Transfer ownership if another death marker still requires this chunk
-execute unless entity @e[type=minecraft:marker,tag=hcrplus_chunk_candidate,tag=hcrplus_server_spawn] run tag @e[type=minecraft:marker,tag=hcrplus_chunk_candidate,tag=hcrplus_death_location,limit=1] add hcrplus_forceload_owner
+# Transfer ownership to another marker that still requires this chunk
+tag @e[type=minecraft:marker,tag=hcrplus_chunk_candidate,limit=1] add hcrplus_forceload_owner
 
 # Release the chunk only when no other marker requires it
 execute unless entity @e[type=minecraft:marker,tag=hcrplus_chunk_candidate] run forceload remove ~ ~
