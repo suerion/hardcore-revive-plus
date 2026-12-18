@@ -13,3 +13,4 @@
 - [25b5d78](https://github.com/suerion/hardcore-revive-plus/commit/25b5d786fa27f3d50a6d4a3b99e1ad79522de944) Fix separate releases for datapack and mod
 - [957ea59](https://github.com/suerion/hardcore-revive-plus/commit/957ea59026b5f6b2a052b364c4fb64a2feaeedb9) start upgrade to 26.4
 - [04c8163](https://github.com/suerion/hardcore-revive-plus/commit/04c81630dc7516c5b2abcb6c608dae5aea4a9b87) Fix Auto Revive timer cleanup after Soul Charm revival and player reconnects
+- [80b067d](https://github.com/suerion/hardcore-revive-plus/commit/80b067ddf24b30433821477ac19171448c604cbb) Prepare HCR+ 1.13.1 for Minecraft 26.4 and improve death location chunk handling
