@@ -11,3 +11,4 @@
 
 - [d8deaa2](https://github.com/suerion/hardcore-revive-plus/commit/d8deaa235dcabe4138129b74eb955ee54d2f0dcf) add manual release workflow
 - [25b5d78](https://github.com/suerion/hardcore-revive-plus/commit/25b5d786fa27f3d50a6d4a3b99e1ad79522de944) Fix separate releases for datapack and mod
+- [957ea59](https://github.com/suerion/hardcore-revive-plus/commit/957ea59026b5f6b2a052b364c4fb64a2feaeedb9) start upgrade to 26.4
