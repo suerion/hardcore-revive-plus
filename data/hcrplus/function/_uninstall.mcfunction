@@ -51,6 +51,11 @@ scoreboard objectives remove hcrplus_player_id
 scoreboard objectives remove hcrplus_next_player_id
 scoreboard objectives remove hcrplus_respawn_health
 
+scoreboard objectives remove hcrplus_spawn_success
+scoreboard objectives remove hcrplus_spawn_attempts
+
+scoreboard objectives remove hcrplus_chunk_coord
+
 # Internal timer scores
 scoreboard objectives remove dummy_1200
 scoreboard objectives remove dummy_20
