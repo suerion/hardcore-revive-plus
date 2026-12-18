@@ -15,3 +15,4 @@
 - [04c8163](https://github.com/suerion/hardcore-revive-plus/commit/04c81630dc7516c5b2abcb6c608dae5aea4a9b87) Fix Auto Revive timer cleanup after Soul Charm revival and player reconnects
 - [80b067d](https://github.com/suerion/hardcore-revive-plus/commit/80b067ddf24b30433821477ac19171448c604cbb) Prepare HCR+ 1.13.1 for Minecraft 26.4 and improve death location chunk handling
 - [30d7d60](https://github.com/suerion/hardcore-revive-plus/commit/30d7d6041edb910d3766567b37662c94a9a1d5f0) Restore complete README, update development status and stop tracking IntelliJ misc.xml
+- [add17ce](https://github.com/suerion/hardcore-revive-plus/commit/add17ced9c7cac08bf9b7f883276ec9a6a140b1d) Fix ghost spawning at death location and improve forced chunk cleanup
