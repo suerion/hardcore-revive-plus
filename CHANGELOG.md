@@ -18,3 +18,4 @@
 - [add17ce](https://github.com/suerion/hardcore-revive-plus/commit/add17ced9c7cac08bf9b7f883276ec9a6a140b1d) Fix ghost spawning at death location and improve forced chunk cleanup
 - [fbada6b](https://github.com/suerion/hardcore-revive-plus/commit/fbada6b3c9cbe8d08538a6fecd55cca7a3f11c4c) Add migration for legacy server spawn markers and forceload ownership
 - [1a45693](https://github.com/suerion/hardcore-revive-plus/commit/1a456939af09710370ad57efadb60a390251afe0) Update release changelog for 26.4 release
+- [9c31a01](https://github.com/suerion/hardcore-revive-plus/commit/9c31a01f899ecfc73f70a3d70e7add6f78b7d94a) Update README for the 1.13.1 release and Minecraft 26.4 support
