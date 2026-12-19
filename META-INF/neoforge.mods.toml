@@ -1,5 +1,3 @@
-modLoader = 'lowcodefml'
-loaderVersion = '[1,)'
 license = 'Apache-2.0'
 showAsResourcePack = false
 issueTrackerURL = 'https://github.com/suerion/hardcore-revive-plus/issues'

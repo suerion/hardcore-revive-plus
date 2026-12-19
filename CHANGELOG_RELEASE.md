@@ -1,22 +1,24 @@
-# Release 1.13.0+26.3
+# Release 1.13.1+26.4
 
 ## Updated
-- Updated Hardcore Revive+ for Minecraft 26.3.
-- Updated advancements and predicates for the changes in 26.3.
+- Updated Hardcore Revive+ for Minecraft 26.4.
+- Updated the Data Pack format to 129.
+- Updated build dependencies and mod metadata for Minecraft 26.4.
 
 ## Fixed
-- Fixed Soul Charm reviving normal spectators instead of only HCRPlus ghosts.
-- Fixed some Life Jam cases with 1, 3 and 5 max lives and the item refunds.
-- Fixed missing settings after updating older worlds.
-- Fixed Auto Revive timers still running after Auto Revive was disabled or a preset was changed.
-- Fixed presets and max lives changing ghost lives.
-- Fixed some smaller settings menu and navigation problems.
-- Added warnings when Server Spawn is selected but no spawn was set.
+- Fixed ghosts sometimes spawning at the Vanilla Spawn instead of their Death Location when the death chunk was unloaded.
+- Fixed Auto Revive timers not being properly cleared after a Soul Charm revival.
+- Fixed Auto Revive timer cleanup when players reconnect after Auto Revive was disabled.
+- Fixed potential removal of pre-existing forced chunks during cleanup.
 
 ## Changed
-- Cleaned up some scoreboard and default settings.
-- Reworked some settings and migration handling for updates.
-- Cleaned up some commands and settings menus.
+- Improved chunk loading for Ghost Spawn and Auto Revive at the Death Location.
+- Added forced chunk ownership tracking to protect pre-existing forced chunks.
+- Improved forced chunk cleanup when multiple players or the configured Server Spawn share the same chunk.
+- Improved forced chunk cleanup during uninstall.
+- Added migration support for existing Server Spawn markers from older versions.
 
-## Note
+## Notes
+- Existing worlds are supported. Please create a backup before updating.
+- Migration of legacy Server Spawn markers has not yet been tested in an existing world.
 - English texts and translations are sometimes made or corrected with AI, so my changes and descriptions are easier to understand in English.

@@ -6,7 +6,8 @@ execute as @a[scores={Lives=..0}] at @s run particle minecraft:soul ~ ~1 ~ 0.5 1
 execute as @a[scores={Lives=..0}] run title @s actionbar {"text":"You have been revived!","color":"white"}
 
 # Remove HCRPlus forced chunks
-execute as @e[type=minecraft:marker,tag=hcrplus_server_spawn] at @s run forceload remove ~ ~
+execute as @e[type=minecraft:marker,tag=hcrplus_server_spawn,tag=hcrplus_forceload_owner] at @s run forceload remove ~ ~
+execute as @e[type=minecraft:marker,tag=hcrplus_death_location,tag=hcrplus_forceload_owner] at @s run forceload remove ~ ~
 
 # Remove HCRPlus markers
 kill @e[type=minecraft:marker,tag=hcrplus_server_spawn]
@@ -50,6 +51,11 @@ scoreboard objectives remove hcrplus_revive_spawn_mode
 scoreboard objectives remove hcrplus_player_id
 scoreboard objectives remove hcrplus_next_player_id
 scoreboard objectives remove hcrplus_respawn_health
+
+scoreboard objectives remove hcrplus_spawn_success
+scoreboard objectives remove hcrplus_spawn_attempts
+
+scoreboard objectives remove hcrplus_chunk_coord
 
 # Internal timer scores
 scoreboard objectives remove dummy_1200
@@ -155,6 +161,7 @@ tag @a remove hcrplus_ghost_migrated
 tag @a remove hcrplus_vanilla_respawn
 tag @a remove hcrplus_dying_player
 tag @a remove hcrplus_ghost_spawn_player
+tag @a remove hcrplus_spawn_finished
 tag @a remove hcrplus_reviving_player
 
 tellraw @s ["\n ",{"text":"Hardcore Revive+ ","color":"red"},"has been uninstalled!\n ",{"text":"To complete removal, delete the data pack from your 'datapacks' folder, or delete the mod from your 'mods' folder.","color":"yellow"},"\n\n "]

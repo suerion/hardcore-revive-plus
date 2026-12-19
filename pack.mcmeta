@@ -1,14 +1,14 @@
 {
   "pack": {
-    "min_format": [121, 0],
-    "max_format": [121, 0],
+    "min_format": [129, 0],
+    "max_format": [129, 0],
     "description": [
       {
         "translate": "Hardcore Revive+",
         "color": "red"
       },
       {
-        "translate": " [v1.13.0]",
+        "translate": " [v1.13.1]",
         "color": "#707070"
       },
       {

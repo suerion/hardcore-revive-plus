@@ -86,6 +86,9 @@ execute as @a[tag=!nHrCheck] unless score @s hcrplus_ghostCooldown matches 0.. r
 execute unless score mnc_settings mnc_openedSettings matches 1 as @a[tag=!nHrCheck] run function hcrplus:settings/join_prompt
 tag @a add nHrCheck
 
+# Migrate legacy server spawn markers without forceload ownership data
+execute as @e[type=minecraft:marker,tag=hcrplus_server_spawn,tag=!hcrplus_forceload_owner] at @s unless data entity @s data.hcrplus_forceload run function hcrplus:migrate/server_spawn
+
 # Notify operators if Server Spawn is required but not configured
 execute as @a[tag=hcrplus_operator,tag=hcrplus_server_spawn_notice] if entity @e[type=minecraft:marker,tag=hcrplus_server_spawn,limit=1] run tag @s remove hcrplus_server_spawn_notice
 execute as @a[tag=hcrplus_operator,tag=hcrplus_server_spawn_notice] unless score hcrplus_settings hcrplus_ghost_spawn_mode matches 0 unless score hcrplus_settings hcrplus_revive_spawn_mode matches 1 run tag @s remove hcrplus_server_spawn_notice
@@ -94,19 +97,26 @@ execute as @a[tag=hcrplus_operator,tag=!hcrplus_server_spawn_notice] unless enti
 execute as @a[tag=hcrplus_operator,tag=!hcrplus_server_spawn_notice] unless entity @e[type=minecraft:marker,tag=hcrplus_server_spawn,limit=1] if score hcrplus_settings hcrplus_revive_spawn_mode matches 1 run tellraw @s [{"text":"[HCRPlus] ","color":"red"},{"text":"Server Spawn is selected for Auto Revive, but no HCRPlus Server Spawn has been set. Open Spawn Settings and click Set Current Position.","color":"yellow"}]
 execute as @a[tag=hcrplus_operator,tag=!hcrplus_server_spawn_notice] unless entity @e[type=minecraft:marker,tag=hcrplus_server_spawn,limit=1] if score hcrplus_settings hcrplus_revive_spawn_mode matches 1 run tag @s add hcrplus_server_spawn_notice
 
+# Cancel remaining Auto Revive countdowns when disabled
+execute if score mnc_settings mnc_autoRevive matches 0 run scoreboard players reset @a[tag=autoRevive] reviveTimer
+execute if score mnc_settings mnc_autoRevive matches 0 run scoreboard players reset @a[tag=autoRevive] minute
+execute if score mnc_settings mnc_autoRevive matches 0 run scoreboard players reset @a[tag=autoRevive] second
+execute if score mnc_settings mnc_autoRevive matches 0 run tag @a[tag=autoRevive] remove autoRevive
+
 # Auto Revive
 execute if score mnc_settings mnc_autoRevive matches 1 as @a[tag=hcrplus_ghost,scores={Lives=0},tag=!autoRevive,gamemode=spectator] run tag @s add autoRevive
 execute as @a[tag=autoRevive] if score mnc_settings mnc_autoReviveTimer matches 1 unless score @s reviveTimer matches 1.. run scoreboard players set @s reviveTimer 1200
 execute as @a[tag=autoRevive] if score mnc_settings mnc_autoReviveTimer matches 2 unless score @s reviveTimer matches 1.. run scoreboard players set @s reviveTimer 6000
 execute as @a[tag=autoRevive] if score mnc_settings mnc_autoReviveTimer matches 3 unless score @s reviveTimer matches 1.. run scoreboard players set @s reviveTimer 12000
 execute as @a[tag=autoRevive] if score mnc_settings mnc_autoReviveTimer matches 4 unless score @s reviveTimer matches 1.. run scoreboard players set @s reviveTimer 72000
-function hcrplus:events/revive_timer
 
 # Fix auto revive timer for players revived via soul charm
 tag @a[scores={Lives=1..}] remove autoRevive
 scoreboard players reset @a[scores={Lives=1..}] reviveTimer
 scoreboard players reset @a[scores={Lives=1..}] minute
 scoreboard players reset @a[scores={Lives=1..}] second
+
+execute if score mnc_settings mnc_autoRevive matches 1 run function hcrplus:events/revive_timer
 
 # Fix players migrating from old packs
 execute as @a[tag=nHrCheck] unless score @s Lives matches 0.. unless score mnc_settings mnc_migrated matches 1 run function hcrplus:migrate/hcrplus

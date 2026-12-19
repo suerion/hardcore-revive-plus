@@ -2,13 +2,24 @@
 
 ## Development Status
 
-Hardcore Revive+ is now community maintained.
+Hardcore Revive+ is actively maintained by the community.
 
-The latest stable release is **v1.11.7** for **Minecraft 26.1.2**, **v1.12.1** for **Minecraft 26.2** and **v1.13.0** for **Minecraft 26.3** is available as both, a traditional datapack and as a datapack packaged inside a mod.
+The latest stable release is **v1.13.1** for **Minecraft 26.4**.
 
-Development is currently focused on keeping Hardcore Revive+ compatible with future Minecraft versions while also continuing work on the standalone Fabric mod port.
+Version **1.13.0** remains available for **Minecraft 26.1.2**, **26.2** and **26.3**.
 
-The standalone Fabric mod is a long-term project and is currently intended for development and testing. It should not yet be considered production ready until an official stable release has been announced.
+Hardcore Revive+ is available in two formats:
+
+* **Data Pack** – Traditional Minecraft datapack.
+* **Data Pack Mod** – The datapack packaged as a mod for Fabric, Quilt and NeoForge.
+
+Stable releases are available on [Modrinth](https://modrinth.com/datapack/hardcore-revive-plus-continued) and [GitHub Releases](https://github.com/suerion/hardcore-revive-plus/releases).
+
+### Current Development
+
+Current development focuses on Minecraft compatibility, bug fixes and improvements to existing gameplay mechanics.
+
+The standalone Fabric mod remains a long-term development project and is currently intended for development and testing only. It is not yet ready for production use.
 
 ---
 

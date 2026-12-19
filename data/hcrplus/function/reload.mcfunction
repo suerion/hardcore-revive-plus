@@ -35,6 +35,11 @@ scoreboard objectives add hcrplus_player_id dummy
 scoreboard objectives add hcrplus_next_player_id dummy
 scoreboard objectives add hcrplus_respawn_health dummy
 
+# Ghost spawn teleportation and retry tracking
+scoreboard objectives add hcrplus_spawn_success dummy
+scoreboard objectives add hcrplus_spawn_attempts dummy
+scoreboard objectives add hcrplus_chunk_coord dummy
+
 # Initialize missing or invalid settings after updates
 execute unless score hcrplus_settings hcrplus_difficulty_mode matches 0..3 run scoreboard players set hcrplus_settings hcrplus_difficulty_mode 0
 execute unless score hcrplus_settings hcrplus_ghost_spawn_mode matches 0..3 run scoreboard players set hcrplus_settings hcrplus_ghost_spawn_mode 3
