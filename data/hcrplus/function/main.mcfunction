@@ -86,6 +86,9 @@ execute as @a[tag=!nHrCheck] unless score @s hcrplus_ghostCooldown matches 0.. r
 execute unless score mnc_settings mnc_openedSettings matches 1 as @a[tag=!nHrCheck] run function hcrplus:settings/join_prompt
 tag @a add nHrCheck
 
+# Migrate legacy server spawn markers without forceload ownership data
+execute as @e[type=minecraft:marker,tag=hcrplus_server_spawn,tag=!hcrplus_forceload_owner] at @s unless data entity @s data.hcrplus_forceload run function hcrplus:migrate/server_spawn
+
 # Notify operators if Server Spawn is required but not configured
 execute as @a[tag=hcrplus_operator,tag=hcrplus_server_spawn_notice] if entity @e[type=minecraft:marker,tag=hcrplus_server_spawn,limit=1] run tag @s remove hcrplus_server_spawn_notice
 execute as @a[tag=hcrplus_operator,tag=hcrplus_server_spawn_notice] unless score hcrplus_settings hcrplus_ghost_spawn_mode matches 0 unless score hcrplus_settings hcrplus_revive_spawn_mode matches 1 run tag @s remove hcrplus_server_spawn_notice
